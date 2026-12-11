@@ -1,0 +1,16 @@
+Test 1: Genuine bank alert -> flagged as scam (wrong)
+Test 2: Tenglish spelling variation -> missed words
+Test 3: Fake job fee scam -> called safe (wrong)
+Rule-based v1 accuracy: 0 of 3 hard cases correct
+v2 (AI) results: bank alert correct, Tenglish scam correct, fake job fee correct
+Fix that worked: added a rule to the prompt about paying money for jobs/loans/prizes
+Test set: 10 messages. v2 accuracy: 10/10
+Fixed delivery message by adding a rule to the prompt
+Added retry code for Google 503 busy errors
+Note: prompt was tuned on these messages, so need new unseen messages to measure properly
+Test set: 18 messages (8 new, unseen). v2 accuracy: 18/18
+Prompt was not changed for the 8 new messages
+Next: test on real messages collected from phone
+Real phone messages: 4 promotions. v2 scored 18/22 (82%), all 4 promotions wrongly called scam
+Fix: added a prompt rule for brand marketing messages. Score now 22/22
+Risk to test: the new rule may make fake offers look genuine
